@@ -1,3 +1,52 @@
+/* Self-hosted fonts (SIL OFL). Latin is preloaded; latin-ext loads on demand. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/outfit-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/outfit-600-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Kotei design tokens. Source: KOTEI-logo/za-web/tokens.css. */
 :root {
   /* Colors */
@@ -52,11 +101,6 @@
   --pad-x: 64px;
   --maxw: 1120px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Legacy font aliases, removed in the typography step */
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
-  --mono: "Space Mono", "SFMono-Regular", ui-monospace, monospace;
 }
 
 /* Dark theme (used by the SpecLine card) */
@@ -83,7 +127,7 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -103,7 +147,7 @@ main {
 /* ---- Shared label ---- */
 .sectionLabel {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -133,7 +177,7 @@ main {
 }
 
 .wordmark {
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-size: 26px;
   line-height: 1;
 }
@@ -189,7 +233,7 @@ main {
 
 .kicker {
   margin: 0 0 28px;
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
@@ -198,7 +242,7 @@ main {
 
 .heroTitle {
   margin: 0 0 26px;
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-weight: 400;
   font-size: 88px;
   line-height: 0.98;
@@ -271,7 +315,7 @@ main {
 
 .aboutStatement {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-size: 32px;
   line-height: 1.35;
   color: var(--color-text);
@@ -297,7 +341,7 @@ main {
 }
 
 .speclneLabel {
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -305,14 +349,14 @@ main {
 }
 
 .speclneMeta {
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-text-muted);
 }
 
 .speclneTitle {
   margin: 0 0 18px;
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-weight: 400;
   font-size: 46px;
   line-height: 1;
@@ -362,7 +406,7 @@ main {
 
 .xpDate {
   flex: none;
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 13px;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -404,7 +448,7 @@ main {
 
 .xpEngStack {
   margin-top: 8px;
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-text-muted);
   letter-spacing: 0.02em;
@@ -426,7 +470,7 @@ main {
 
 .contactBig {
   display: inline-block;
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-size: 44px;
   line-height: 1.05;
   color: var(--color-text);
@@ -452,7 +496,7 @@ main {
   padding: 26px var(--pad-x);
   display: flex;
   justify-content: space-between;
-  font-family: var(--mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-text-muted);
 }
