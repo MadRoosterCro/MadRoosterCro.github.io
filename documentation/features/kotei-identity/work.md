@@ -18,12 +18,16 @@ page structure, routes, or behavior.
 
 - Header shows only the Kotei wordmark (inline SVG); the name stays in the
   footer, `<title>`, and portrait alt text.
-- Theme switch in the header with Light / Dark / System (owner request after
+- Theme switch in the footer (moved from the header on owner request) with
+  Light / Dark / System (owner request after
   first review; replaces the earlier "no global dark theme" decision). System
   is the default; the choice is stored in `localStorage` under `theme`. An
   inline `<head>` script sets `data-theme="dark"` on `<html>` before first
   paint. The SpecLine card keeps its own `data-theme="dark"` and steps up to
   `--color-bg-alt` on a dark page.
+- Theme motion (owner request): sliding thumb (`transform`, 0.24 s), icon
+  scale/turn (0.3 s), and a 0.3 s page cross-fade through the View Transitions
+  API where supported. Reduced motion keeps only the cross-fade.
 - Section labels become `h2`, roles `h3`, engagements `h4`; a "Skip to content"
   link is added.
 - Fonts (Outfit 600, Inter 400–600 variable; SIL OFL) are downloaded from
@@ -31,6 +35,13 @@ page structure, routes, or behavior.
 - One local commit per step on `feat/kotei-identity`; no push.
 
 ## Default decisions (reason recorded)
+
+- Theme preference is persisted in `localStorage`. Reason: a three-way switch
+  that forgets the choice on reload is not usable; source: owner request for a
+  light/dark/system switch. Persistence trigger named to the owner in the
+  report.
+- Icon color flips with a zero-duration, delayed transition instead of an
+  animated color, to keep animation limited to `transform` and `opacity`.
 
 - Logo box is 35px tall (30px letter height, 87px wide). `BRAND.md` asks for
   24–32px height and an 80px minimum width, which conflict when "height"
@@ -57,7 +68,7 @@ page structure, routes, or behavior.
 ## Verification
 
 - `npm run format:check`: pass.
-- Lighthouse 12 against `python3 -m http.server` (local, simulated throttling):
+- Lighthouse 13.7.0 (one-off `npx`, owner-approved, not in the lockfile) against `python3 -m http.server` (local, simulated throttling):
 
   | Run     | Perf before | Perf after | A11y before | A11y after | LCP before | LCP after |
   | ------- | ----------- | ---------- | ----------- | ---------- | ---------- | --------- |

@@ -331,71 +331,6 @@ p,
   color: var(--color-text);
 }
 
-/* ---- Theme switch (light / dark / system) ----
-   Hidden until app.js enables it; real radio inputs give keyboard and
-   screen-reader behavior for free. */
-.themeSwitch {
-  display: flex;
-  flex: none;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-}
-
-.themeSwitch[hidden] {
-  display: none;
-}
-
-.themeOption {
-  position: relative;
-  display: block;
-}
-
-.themeOption input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.themeIcon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 7px;
-  color: var(--color-text-muted);
-}
-
-.themeIcon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.themeOption input:hover + .themeIcon {
-  color: var(--color-text);
-}
-
-.themeOption input:checked + .themeIcon {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-.themeOption input:focus-visible + .themeIcon {
-  outline: 2px solid var(--color-text);
-  outline-offset: 3px;
-}
-
 /* ---- Hero ---- */
 .hero {
   display: grid;
@@ -754,9 +689,129 @@ p,
   margin-right: auto;
 }
 
+.footerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* ---- Theme switch ----
+   Hidden until app.js enables it. Real radios give keyboard and screen-reader
+   behavior; app.js mirrors the choice to data-choice to position the thumb. */
+.themeSwitch {
+  position: relative;
+  display: flex;
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.themeSwitch[hidden] {
+  display: none;
+}
+
+.themeThumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  background: var(--color-text);
+  transition: transform 0.24s var(--ease);
+}
+
+.themeSwitch[data-choice="dark"] .themeThumb {
+  transform: translateX(44px);
+}
+
+.themeSwitch[data-choice="system"] .themeThumb {
+  transform: translateX(88px);
+}
+
+.themeOption {
+  position: relative;
+  display: block;
+}
+
+.themeOption input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Zero-duration color change, delayed so it flips as the thumb passes. */
+.themeIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  color: var(--color-text-muted);
+  transition: color 0s 0.09s;
+}
+
+.themeIcon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.88);
+  transition: transform 0.3s var(--ease);
+}
+
+/* Only the sun turns; a tilted moon or monitor reads as a rendering fault. */
+.themeOption:first-of-type .themeIcon svg {
+  transform: scale(0.88) rotate(-45deg);
+}
+
+.themeOption input:hover + .themeIcon svg {
+  transform: scale(1);
+}
+
+.themeOption:first-of-type input:hover + .themeIcon svg {
+  transform: scale(1) rotate(-45deg);
+}
+
+.themeOption input:checked + .themeIcon {
+  color: var(--color-bg);
+}
+
+.themeOption input:checked + .themeIcon svg,
+.themeOption:first-of-type input:checked + .themeIcon svg {
+  transform: none;
+}
+
+.themeOption input:active + .themeIcon svg,
+.themeOption:first-of-type input:active + .themeIcon svg {
+  transform: scale(0.8);
+}
+
+.themeOption input:focus-visible + .themeIcon {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Theme change cross-fades the page (opacity only) where supported. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 /* ---- Scroll reveal ----
-   app.js adds .willReveal only to elements still below the viewport, so the
-   page is fully visible without JavaScript and nothing above the fold fades. */
+   app.js hides only elements below the viewport, so the page works without it. */
 .willReveal {
   opacity: 0;
   transform: translateY(16px);
@@ -775,7 +830,6 @@ p,
     scroll-behavior: auto;
   }
 
-  /* No movement: a short fade only. */
   .willReveal {
     transform: none;
     transition: opacity 0.3s ease;
@@ -788,6 +842,17 @@ p,
   .skipLink {
     transform: none;
     transition: none;
+  }
+
+  .themeThumb,
+  .themeIcon,
+  .themeIcon svg {
+    transition: none;
+  }
+
+  .themeOption .themeIcon svg,
+  .themeOption:first-of-type input + .themeIcon svg {
+    transform: none;
   }
 
   .skipLink:not(:focus-visible) {
@@ -861,22 +926,22 @@ p,
   }
 
   .navInner {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0;
   }
 
-  .themeSwitch {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
   .navLinks {
-    grid-row: 2;
-    grid-column: 1 / -1;
+    width: 100%;
     margin-left: 0;
     justify-content: space-between;
     gap: 0 var(--space-2);
+  }
+
+  .footerMeta {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
   }
 
   .navLink {

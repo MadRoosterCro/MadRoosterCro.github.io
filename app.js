@@ -125,10 +125,8 @@
     }
   }
 
-  // Reveal-on-scroll. Only elements still below the viewport are hidden, so
-  // nothing visible on load flashes and the page works without this script.
-  // Returns an observe(nodes) function so rows added after the positions fetch
-  // can join.
+  // Hides only elements below the viewport, so nothing visible on load flashes.
+  // Returns observe(nodes) so rows added after the positions fetch can join.
   function createRevealer() {
     if (!("IntersectionObserver" in window)) return () => {};
 
@@ -180,6 +178,7 @@
     let preference = readPreference();
     const current = group.querySelector(`input[value="${preference}"]`);
     if (current) current.checked = true;
+    group.dataset.choice = preference;
     apply(preference);
 
     group.addEventListener("change", (event) => {
@@ -189,7 +188,12 @@
       } catch {
         // Storage can be blocked; the choice still applies for this visit.
       }
-      apply(preference);
+      group.dataset.choice = preference;
+      if (document.startViewTransition) {
+        document.startViewTransition(() => apply(preference));
+      } else {
+        apply(preference);
+      }
     });
     systemDark.addEventListener("change", () => apply(preference));
 
