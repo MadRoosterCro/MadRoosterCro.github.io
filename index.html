@@ -41,9 +41,41 @@
     <script defer src="./app.js"></script>
   </head>
   <body>
+    <a class="skipLink" href="#top">Skip to content</a>
     <header class="nav">
       <div class="navInner">
-        <a class="wordmark" href="#top">Dario Car</a>
+        <a class="wordmark" href="#top" aria-label="Kotei">
+          <svg
+            class="logo"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="-8 -8 291 117"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="0" y="0" width="14" height="100" fill="currentColor" />
+            <polygon
+              points="19,62.1 41.1,40 59.5,40 29.5,70 59.5,100 41.1,100 19,77.9"
+              fill="var(--kotei-red, #E5352B)"
+            />
+            <circle
+              cx="100"
+              cy="70"
+              r="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="14"
+            />
+            <rect x="151" y="22" width="14" height="78" fill="currentColor" />
+            <rect x="143" y="40" width="36" height="13" fill="currentColor" />
+            <path
+              d="M248.41,76 A31,31 0 1 0 242.43,89.09 L231.4,80.47 A17,17 0 1 1 233.91,76 Z"
+              fill="currentColor"
+            />
+            <rect x="197" y="63" width="51" height="13" fill="currentColor" />
+            <rect x="261" y="40" width="14" height="60" fill="currentColor" />
+            <circle cx="268" cy="17" r="8.5" fill="currentColor" />
+          </svg>
+        </a>
         <nav class="navLinks" aria-label="Primary navigation">
           <a class="navLink" href="#experience">Experience</a>
           <a class="navLink" href="#speclne">SpecLine</a>
@@ -143,6 +175,38 @@
     </main>
 
     <footer class="footer">
+      <a class="wordmark footerLogo" href="#top" aria-label="Kotei">
+        <svg
+        class="logo"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-8 -8 291 117"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="0" y="0" width="14" height="100" fill="currentColor" />
+        <polygon
+          points="19,62.1 41.1,40 59.5,40 29.5,70 59.5,100 41.1,100 19,77.9"
+          fill="var(--kotei-red, #E5352B)"
+        />
+        <circle
+          cx="100"
+          cy="70"
+          r="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="14"
+        />
+        <rect x="151" y="22" width="14" height="78" fill="currentColor" />
+        <rect x="143" y="40" width="36" height="13" fill="currentColor" />
+        <path
+          d="M248.41,76 A31,31 0 1 0 242.43,89.09 L231.4,80.47 A17,17 0 1 1 233.91,76 Z"
+          fill="currentColor"
+        />
+        <rect x="197" y="63" width="51" height="13" fill="currentColor" />
+        <rect x="261" y="40" width="14" height="60" fill="currentColor" />
+        <circle cx="268" cy="17" r="8.5" fill="currentColor" />
+      </svg>
+      </a>
       <span>© Dario Car</span>
       <span>Built with care · <span id="year">2026</span></span>
     </footer>
