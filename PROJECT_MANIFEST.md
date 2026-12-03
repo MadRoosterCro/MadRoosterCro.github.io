@@ -7,7 +7,8 @@ On conflict: this file wins on project facts; `CLAUDE.md` wins on process.
 
 ## 1. Project Overview
 
-- **Purpose:** Personal CV / portfolio site for Dario Car. Editorial one-pager:
+- **Purpose:** Personal CV / portfolio site for Dario Car in the Kotei visual
+  identity (see `documentation/features/kotei-identity/work.md`). One-pager:
   sticky nav, hero (portrait + statement), an "about" note, a featured-project
   card (SpecLine), a data-driven experience list, and a mailto contact band.
 - **Primary users:** Recruiters, hiring managers, and professional contacts
@@ -47,8 +48,9 @@ Adding either requires user approval and a manifest update.
   fetches `data/positions.json` and renders the experience list into the DOM.
 - **Layers:**
   - `index.html` — page structure and static content.
-  - `app.css` — presentation: design tokens (`:root` custom properties), layout
-    grids, typography (three Google Fonts), hover motion, scroll-reveal states,
+  - `app.css` — presentation: self-hosted `@font-face` rules, Kotei design
+    tokens (`:root` custom properties, plus a `[data-theme="dark"]` block used
+    by the SpecLine card), layout grids, hover motion, scroll-reveal states,
     responsive rules.
   - `app.js` — data fetch, year-range formatting, experience-row rendering, and
     the IntersectionObserver scroll-reveal.
@@ -58,8 +60,7 @@ Adding either requires user approval and a manifest update.
 - **Concurrency/async:** Single async `load()` on `DOMContentLoaded`; one
   `fetch` for positions with try/catch fallback UI; an IntersectionObserver
   reveals `[data-reveal]` elements once on scroll (immediate-reveal fallback).
-- **External resources:** Google Fonts (Instrument Serif, Libre Franklin, Space
-  Mono) loaded from `fonts.googleapis.com` per visit.
+- **External resources:** None. Fonts are self-hosted in `fonts/`.
 - **Deployment:** Push to `main` on GitHub triggers GitHub Pages publish.
   `_config.yml` sets a Jekyll theme, but the live page is hand-authored static
   HTML rather than Jekyll-templated content.
@@ -73,8 +74,13 @@ Adding either requires user approval and a manifest update.
 - **Top-level folders:**
   - `data/` — `positions.json` content.
   - `files/` — downloadable `Dario-Car-Resume.pdf`.
-  - `images/` — page imagery (`dario.png` is the live avatar; the remaining
-    `about/alone/cover_bg_1/sraka/loc` files are unused legacy imagery).
+  - `fonts/` — self-hosted woff2: Inter variable (400–600) and Outfit 600,
+    latin and latin-ext subsets (SIL OFL).
+  - `images/` — page imagery. The live portrait is `dario-{640,960,1280}`
+    in AVIF and WebP with `dario-960.jpg` as fallback; `brand/` holds the
+    touch icon. `dario.png` is the unreferenced source; the
+    `about/alone/cover_bg_1/sraka/loc` files are unused legacy imagery.
+  - Root: `favicon.ico`, `kotei-favicon.svg`.
 - **Live entry points:** `index.html`, `app.css`, `app.js`.
 - **Config:** `_config.yml` (`theme: jekyll-theme-midnight`) for GitHub
   Pages/Jekyll; inert for the front-matter-free `index.html`. `package.json`,
@@ -95,16 +101,19 @@ Adding either requires user approval and a manifest update.
   employer + optional note, month-year range via `formatMonth`) followed by
   either nested client engagements (`renderEngagement`: client, title·location,
   description, tech stack) or a direct description + stack. Sets the footer year
-  and runs `createRevealer()` — an IntersectionObserver (threshold 0.15,
-  staggered) that also observes the dynamically added groups. Fails to a
+  and runs `createRevealer()` — an IntersectionObserver (threshold 0.1) that
+  hides only elements below the viewport (`.willReveal`) and also observes the
+  dynamically added groups. Fails to a
   "Positions unavailable" message on fetch error.
 - `data/positions.json` — Array of employer objects: `employer`, `role`,
   optional `note` (e.g. "Contract"), `start`/`end` (`YYYY-MM` or `Present`),
   and either an `engagements` array (`client`, `title`, `location`,
   `description`, `stack[]`) or a top-level `description` + `stack[]`. Mirrors
   the CV. Order is newest-first and drives display order.
-- `app.css` — Design tokens via `:root` custom properties; warm editorial
-  palette, three type families, scroll-reveal + hover motion, `≤800px` layout.
+- `app.css` — Kotei design tokens via `:root` custom properties (colors, type
+  scale, 8px spacing grid, radii); Outfit headings and Inter text; flat
+  surfaces (no shadows, gradients, or blur); scroll-reveal + hover motion
+  limited to `transform`/`opacity`; `≤800px` and `≤560px` layouts.
 
 ## 6. State & Data Flow
 
@@ -124,8 +133,8 @@ Adding either requires user approval and a manifest update.
 - **Core toolchain:** `npm` (dev only) hosting the formatter.
 - **Runtime dependencies (live page):** None bundled. `app.js` uses only
   browser APIs.
-- **External resources:** Google Fonts (Instrument Serif, Libre Franklin, Space
-  Mono) loaded from `fonts.googleapis.com` / `fonts.gstatic.com` at runtime.
+- **External resources:** None at runtime. Outfit and Inter (SIL OFL) are
+  vendored as woff2 files in `fonts/`.
 - **Dev dependencies:** `prettier` (formatter). Not shipped to the page.
 - **Removed:** the vendored legacy template stack (jQuery, Bootstrap,
   FlexSlider, Owl Carousel, Waypoints, countTo, Modernizr, Respond.js, icomoon)
