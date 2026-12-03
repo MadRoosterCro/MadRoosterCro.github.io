@@ -34,6 +34,13 @@ page structure, routes, or behavior.
   Google Fonts and self-hosted. No new npm dependency.
 - One local commit per step on `feat/kotei-identity`; no push.
 
+- Premium pass (owner request "everything that gives a premium look", no copy
+  changes): grayscale portrait, 96px section spacing, full-bleed contact band,
+  experience dates in the 220px label column, `aria-current` on the nav link of
+  the section in view, header hairline only after scroll, staggered hero
+  entrance (0.42 s, last delay 0.18 s), brand `::selection`, and a 1200×630
+  share image (`images/brand/og-kotei.png`) with `og:image` meta.
+
 ## Default decisions (reason recorded)
 
 - Theme preference is persisted in `localStorage`. Reason: a three-way switch
@@ -51,6 +58,11 @@ page structure, routes, or behavior.
 - `aria-live` on `#positions` replaced by `aria-busy`: a list that loads once
   should not be announced in full.
 - Decorative arrows are wrapped in `aria-hidden` spans.
+- "Resume" lost its permanent underline so it cannot be mistaken for the
+  current-section indicator.
+- Hero entrance starts at opacity 0.1, not 0: Chrome ignores fully transparent
+  paints for LCP.
+- `og:image` uses the absolute `https://www.kotei.hr/` URL from `CNAME`.
 - Reveal stagger removed; only elements below the fold are hidden, so the page
   renders fully without JavaScript.
 - Metric-matched fallback fonts were not added: CLS measured 0 without them and
@@ -98,3 +110,7 @@ page structure, routes, or behavior.
 - `images/dario.png` (4.7 MB) and the legacy images are no longer referenced by
   the page but remain in the repo.
 - Not tested in Safari or Firefox, or with a screen reader.
+- Lighthouse after the premium pass: 100 / 100 mobile and desktop, LCP 1.3 s /
+  0.3 s, CLS 0.
+- Owner-supplied content would add more than further styling: client logos,
+  testimonials with name and title, outcome numbers, a visible email address.

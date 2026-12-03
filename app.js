@@ -200,11 +200,43 @@
     group.hidden = false;
   }
 
+  // Header hairline once scrolled, and aria-current on the nav link whose
+  // section crosses the middle of the viewport.
+  function initNav() {
+    const nav = document.querySelector(".nav");
+    if (nav) {
+      const sync = () => nav.classList.toggle("isScrolled", window.scrollY > 8);
+      sync();
+      window.addEventListener("scroll", sync, { passive: true });
+    }
+
+    if (!("IntersectionObserver" in window)) return;
+    const linkBySection = new Map();
+    for (const link of document.querySelectorAll('.navLinks a[href^="#"]')) {
+      const section = document.getElementById(
+        link.getAttribute("href").slice(1),
+      );
+      if (section) linkBySection.set(section, link);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const link = linkBySection.get(entry.target);
+          if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const section of linkBySection.keys()) observer.observe(section);
+  }
+
   async function load() {
     const year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
 
     initThemeSwitch();
+    initNav();
 
     const observe = createRevealer();
     observe(Array.from(document.querySelectorAll("[data-reveal]")));

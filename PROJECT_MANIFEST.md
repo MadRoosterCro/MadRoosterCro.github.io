@@ -101,7 +101,8 @@ Adding either requires user approval and a manifest update.
   employer + optional note, month-year range via `formatMonth`) followed by
   either nested client engagements (`renderEngagement`: client, title·location,
   description, tech stack) or a direct description + stack. Sets the footer year
-  and runs `createRevealer()` — an IntersectionObserver (threshold 0.1) that
+  runs `initNav()` (header hairline after scroll, `aria-current` on the nav
+  link of the section in view), and runs `createRevealer()` — an IntersectionObserver (threshold 0.1) that
   hides only elements below the viewport (`.willReveal`) and also observes the
   dynamically added groups. Fails to a
   "Positions unavailable" message on fetch error.
