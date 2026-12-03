@@ -62,7 +62,7 @@
         head.append(
           el("span", {
             class: "xpEngMeta",
-            text: (client ? " — " : "") + meta,
+            text: (client ? " · " : "") + meta,
           }),
         );
       }
@@ -95,7 +95,7 @@
       const note = String(job?.note ?? "").trim();
       const range = [formatMonth(job?.start), formatMonth(job?.end)]
         .filter(Boolean)
-        .join(" — ");
+        .join(" – ");
 
       const head = el("div", { class: "xpGroupHead" }, [
         el("div", { class: "xpHeadTop" }, [

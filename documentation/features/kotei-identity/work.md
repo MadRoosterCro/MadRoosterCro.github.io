@@ -41,6 +41,11 @@ page structure, routes, or behavior.
   entrance (0.42 s, last delay 0.18 s), brand `::selection`, and a 1200×630
   share image (`images/brand/og-kotei.png`) with `og:image` meta.
 
+- Copy pass (owner request: no em dashes, filler, or AI-sounding phrasing):
+  hero lead, about statement, SpecLine body, and meta description rewritten;
+  footer reduced to "© <year> Dario Car"; client/title separator is "·" and
+  date ranges use an en dash. `data/positions.json` unchanged.
+
 ## Default decisions (reason recorded)
 
 - Theme preference is persisted in `localStorage`. Reason: a three-way switch
