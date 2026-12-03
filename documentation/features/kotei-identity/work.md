@@ -46,6 +46,13 @@ page structure, routes, or behavior.
   footer reduced to "© <year> Dario Car"; client/title separator is "·" and
   date ranges use an en dash. `data/positions.json` unchanged.
 
+- Resume PDF rebuilt in the Kotei identity (owner report: the download was
+  still the old design). Source `files/resume.html`, printed with headless
+  Chrome; command in `PROJECT_MANIFEST.md` §2. Contact, skills, languages and
+  interests copied from the previous PDF; profile and SpecLine text rewritten
+  without em dashes. Verified: one A4 page, Outfit and Inter embedded, no em
+  dash in extracted text.
+
 ## Default decisions (reason recorded)
 
 - Theme preference is persisted in `localStorage`. Reason: a three-way switch

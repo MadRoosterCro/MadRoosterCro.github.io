@@ -31,6 +31,12 @@ On conflict: this file wins on project facts; `CLAUDE.md` wins on process.
   `python3 -m http.server` from the repo root, then open `index.html`.
   Production is served by GitHub Pages directly from `main`. `node_modules/` is
   git-ignored; run `npm install` to restore dev tooling.
+- **Resume PDF:** regenerate after editing `files/resume.html` or
+  `data/positions.json`. With the static server running on port 8765:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  --headless=new --no-pdf-header-footer --virtual-time-budget=6000
+  --print-to-pdf=files/Dario-Car-Resume.pdf
+  http://127.0.0.1:8765/files/resume.html`. Check it is still one page.
 - **Typecheck:** None.
 - **Lint:** None.
 - **Formatter:** Prettier (`prettier` devDependency). Config in `.prettierrc`
@@ -73,7 +79,9 @@ Adding either requires user approval and a manifest update.
   repo root.
 - **Top-level folders:**
   - `data/` — `positions.json` content.
-  - `files/` — downloadable `Dario-Car-Resume.pdf`.
+  - `files/` — downloadable `Dario-Car-Resume.pdf` and its print source
+    `resume.html` (Kotei identity, A4, one page; experience is read from
+    `data/positions.json`, the sidebar content is static in the file).
   - `fonts/` — self-hosted woff2: Inter variable (400–600) and Outfit 600,
     latin and latin-ext subsets (SIL OFL).
   - `images/` — page imagery. The live portrait is `dario-{640,960,1280}`
