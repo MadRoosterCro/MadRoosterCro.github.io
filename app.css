@@ -1,27 +1,74 @@
+/* Kotei design tokens. Source: KOTEI-logo/za-web/tokens.css. */
 :root {
-  --bg: #faf8f4;
-  --band: #f0ebe2;
-  --ink: #1a1714;
-  --body: #4a453f;
-  --muted: #7a746c;
-  --faint: #8a827a;
-  --footer: #a39c92;
-  --accent: #c14724;
-  --accent-light: #d98b6f;
-  --on-dark: #cdc7bf;
+  /* Colors */
+  --kotei-red: #E5352B;
+  --kotei-red-strong: #C4281F; /* text and buttons: white on it passes WCAG AA */
+  --kotei-ink: #0E0E12;
+  --kotei-white: #FFFFFF;
+  --kotei-paper: #F4F4F2;
+  --kotei-muted: #5B6170;
+  --kotei-line: #DCDDE1;
 
-  --border-08: rgba(26, 23, 20, 0.08);
-  --border-10: rgba(26, 23, 20, 0.1);
-  --border-12: rgba(26, 23, 20, 0.12);
-  --border-25: rgba(26, 23, 20, 0.25);
+  /* Semantic roles, light theme */
+  --color-bg: var(--kotei-white);
+  --color-bg-alt: var(--kotei-paper);
+  --color-text: var(--kotei-ink);
+  --color-text-muted: var(--kotei-muted);
+  --color-border: var(--kotei-line);
+  --color-accent: var(--kotei-red);
+  --color-accent-text: var(--kotei-red-strong);
+  --color-button-bg: var(--kotei-ink);
+  --color-button-text: var(--kotei-white);
 
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
-  --mono: "Space Mono", "SFMono-Regular", ui-monospace, monospace;
+  /* Typography */
+  --font-heading: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-4xl: 4rem;
+  --leading-heading: 1.12;
+  --leading-body: 1.5;
+  --tracking-heading: -0.02em;
 
+  /* Spacing, 8 px grid */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+
+  /* Shape */
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* Layout (site-specific, not brand tokens) */
   --pad-x: 64px;
   --maxw: 1120px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy font aliases, removed in the typography step */
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --mono: "Space Mono", "SFMono-Regular", ui-monospace, monospace;
+}
+
+/* Dark theme (used by the SpecLine card) */
+[data-theme="dark"] {
+  --color-bg: var(--kotei-ink);
+  --color-bg-alt: #1A1A20;
+  --color-text: var(--kotei-white);
+  --color-text-muted: #B4B8C2;
+  --color-border: #2E2E36;
+  --color-accent-text: #F25C52; /* lighter red: readable text on dark */
+  --color-button-bg: var(--kotei-white);
+  --color-button-text: var(--kotei-ink);
 }
 
 * {
@@ -34,8 +81,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--sans);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -60,11 +107,11 @@ main {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 /* ---- Nav ---- */
@@ -72,10 +119,8 @@ main {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 248, 244, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-08);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .navInner {
@@ -102,7 +147,7 @@ main {
 .navLink {
   position: relative;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--color-text-muted);
   padding-bottom: 3px;
 }
 
@@ -113,7 +158,7 @@ main {
   bottom: 0;
   width: 100%;
   height: 1.5px;
-  background: var(--accent);
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.35s ease;
@@ -124,8 +169,8 @@ main {
 }
 
 .navResume {
-  color: var(--ink);
-  border-bottom: 1.5px solid var(--accent);
+  color: var(--color-text);
+  border-bottom: 1.5px solid var(--color-accent);
   padding-bottom: 2px;
 }
 
@@ -148,7 +193,7 @@ main {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: var(--accent);
+  color: var(--color-accent-text);
 }
 
 .heroTitle {
@@ -158,12 +203,12 @@ main {
   font-size: 88px;
   line-height: 0.98;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .heroTitle em {
   font-style: italic;
-  color: var(--accent);
+  color: var(--color-accent-text);
 }
 
 .heroLead {
@@ -171,7 +216,7 @@ main {
   max-width: 34ch;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--body);
+  color: var(--color-text);
 }
 
 .heroCtas {
@@ -191,20 +236,19 @@ main {
 }
 
 .btnPrimary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
 }
 
 .btnSecondary {
   background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--border-25);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .heroPortrait {
   aspect-ratio: 4 / 5;
-  border: 1px solid var(--border-12);
-  box-shadow: 0 30px 60px -30px rgba(26, 23, 20, 0.4);
+  border: 1px solid var(--color-border);
   overflow: hidden;
 }
 
@@ -222,7 +266,7 @@ main {
   grid-template-columns: 220px 1fr;
   gap: 48px;
   padding: 56px var(--pad-x);
-  border-top: 1px solid var(--border-10);
+  border-top: 1px solid var(--color-border);
 }
 
 .aboutStatement {
@@ -230,7 +274,7 @@ main {
   font-family: var(--serif);
   font-size: 32px;
   line-height: 1.35;
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 /* ---- SpecLine ---- */
@@ -239,8 +283,8 @@ main {
 }
 
 .speclne {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--color-bg);
+  color: var(--color-text);
   padding: 46px;
 }
 
@@ -257,13 +301,13 @@ main {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--accent-light);
+  color: var(--color-accent-text);
 }
 
 .speclneMeta {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--faint);
+  color: var(--color-text-muted);
 }
 
 .speclneTitle {
@@ -279,7 +323,7 @@ main {
   max-width: 62ch;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--on-dark);
+  color: var(--color-text-muted);
 }
 
 /* ---- Experience ---- */
@@ -292,11 +336,11 @@ main {
 
 .xpGroup {
   padding: 30px 0;
-  border-top: 1px solid var(--border-12);
+  border-top: 1px solid var(--color-border);
 }
 
 .xpGroup:last-child {
-  border-bottom: 1px solid var(--border-12);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .xpGroupHead {
@@ -313,21 +357,21 @@ main {
 .xpRole {
   font-size: 20px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .xpDate {
   flex: none;
   font-family: var(--mono);
   font-size: 13px;
-  color: var(--muted);
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
 .xpEmployer {
   margin-top: 5px;
   font-size: 15px;
-  color: var(--accent);
+  color: var(--color-accent-text);
 }
 
 .xpEngagements {
@@ -338,7 +382,7 @@ main {
 
 .xpEngHead {
   font-size: 16px;
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .xpClient {
@@ -346,7 +390,7 @@ main {
 }
 
 .xpEngMeta {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-weight: 400;
 }
 
@@ -355,20 +399,20 @@ main {
   max-width: 64ch;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--body);
+  color: var(--color-text);
 }
 
 .xpEngStack {
   margin-top: 8px;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--color-text-muted);
   letter-spacing: 0.02em;
 }
 
 /* ---- Contact ---- */
 .contact {
-  background: var(--band);
+  background: var(--color-bg-alt);
   padding: 64px var(--pad-x);
   display: flex;
   justify-content: space-between;
@@ -385,7 +429,7 @@ main {
   font-family: var(--serif);
   font-size: 44px;
   line-height: 1.05;
-  color: var(--ink);
+  color: var(--color-text);
   transition: transform 0.4s var(--ease);
 }
 
@@ -394,11 +438,11 @@ main {
 }
 
 .contactArrow {
-  color: var(--accent);
+  color: var(--color-accent-text);
 }
 
 .contactRight .navLink {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 /* ---- Footer ---- */
@@ -410,7 +454,7 @@ main {
   justify-content: space-between;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--footer);
+  color: var(--color-text-muted);
 }
 
 /* ---- Scroll reveal ---- */
