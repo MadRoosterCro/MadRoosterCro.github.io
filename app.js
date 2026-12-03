@@ -2,6 +2,7 @@
   "use strict";
 
   const POSITIONS_URL = "./data/positions.json";
+  const THEME_KEY = "theme";
 
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
@@ -153,9 +154,53 @@
     };
   }
 
+  // Theme preference: "light", "dark", or "system" (default). The inline
+  // script in <head> applies it before first paint; this keeps it in sync.
+  function initThemeSwitch() {
+    const group = document.getElementById("themeSwitch");
+    if (!group) return;
+
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const readPreference = () => {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        return saved === "light" || saved === "dark" ? saved : "system";
+      } catch {
+        return "system";
+      }
+    };
+    const apply = (preference) => {
+      const dark =
+        preference === "dark" ||
+        (preference === "system" && systemDark.matches);
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+    };
+
+    let preference = readPreference();
+    const current = group.querySelector(`input[value="${preference}"]`);
+    if (current) current.checked = true;
+    apply(preference);
+
+    group.addEventListener("change", (event) => {
+      preference = event.target.value;
+      try {
+        localStorage.setItem(THEME_KEY, preference);
+      } catch {
+        // Storage can be blocked; the choice still applies for this visit.
+      }
+      apply(preference);
+    });
+    systemDark.addEventListener("change", () => apply(preference));
+
+    group.hidden = false;
+  }
+
   async function load() {
     const year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
+
+    initThemeSwitch();
 
     const observe = createRevealer();
     observe(Array.from(document.querySelectorAll("[data-reveal]")));

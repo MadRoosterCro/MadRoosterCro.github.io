@@ -18,8 +18,12 @@ page structure, routes, or behavior.
 
 - Header shows only the Kotei wordmark (inline SVG); the name stays in the
   footer, `<title>`, and portrait alt text.
-- No global dark theme. Dark tokens are scoped to the SpecLine card through
-  `data-theme="dark"`.
+- Theme switch in the header with Light / Dark / System (owner request after
+  first review; replaces the earlier "no global dark theme" decision). System
+  is the default; the choice is stored in `localStorage` under `theme`. An
+  inline `<head>` script sets `data-theme="dark"` on `<html>` before first
+  paint. The SpecLine card keeps its own `data-theme="dark"` and steps up to
+  `--color-bg-alt` on a dark page.
 - Section labels become `h2`, roles `h3`, engagements `h4`; a "Skip to content"
   link is added.
 - Fonts (Outfit 600, Inter 400–600 variable; SIL OFL) are downloaded from
@@ -65,6 +69,12 @@ page structure, routes, or behavior.
 - Scripted checks at 360, 768, 1280 px: no horizontal overflow, every link at
   least 44×44 px, smallest text 14 px, heading order `h1 > h2 > h3 > h4`.
 - `prefers-reduced-motion: reduce`: reveal is an opacity-only 0.3 s fade.
+- Theme switch: scripted checks for system-dark, system-light, manual dark and
+  manual light (attribute, stored value, computed background). Dark-theme
+  contrast computed from tokens: text 19.26, muted 9.70 / 8.72 on alt, accent
+  text 5.90 / 5.30 on alt, red headline word 4.47 (large text).
+- Lighthouse after the theme switch (light theme; Lighthouse cannot emulate
+  dark): 100 / 100 on mobile and desktop.
 
 ## Follow-ups
 

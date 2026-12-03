@@ -123,7 +123,10 @@ Adding either requires user approval and a manifest update.
   is ready) → sets footer year → binds the reveal observer to static
   `[data-reveal]` elements → fetch JSON → `renderPositions()` appends all rows →
   observer re-binds to the new rows.
-- **State:** None persisted; no storage, cookies, or navigation state. Reveal
+- **State:** Only the theme preference (`light`, `dark`, or absent for
+  system) in `localStorage` key `theme`; applied by an inline `<head>` script
+  and kept in sync by `initThemeSwitch()` in `app.js`. No cookies or
+  navigation state. Reveal
   state is per-element (revealed once, then unobserved).
 - **Error propagation:** Fetch/parse failures are caught; the UI shows a
   fallback message and the error is logged via `console.warn`.
