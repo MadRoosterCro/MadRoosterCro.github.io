@@ -2,8 +2,6 @@
   "use strict";
 
   const POSITIONS_URL = "./data/positions.json";
-  const REVEAL_STAGGER_MS = 55;
-  const REVEAL_STAGGER_CAP = 6;
 
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
@@ -56,7 +54,7 @@
     const node = el("div", { class: "xpEng" });
 
     if (!headless && (client || title || location)) {
-      const head = el("div", { class: "xpEngHead" });
+      const head = el("h4", { class: "xpEngHead" });
       if (client) head.append(el("span", { class: "xpClient", text: client }));
       const meta = [title, location].filter(Boolean).join(" · ");
       if (meta) {
@@ -100,7 +98,7 @@
 
       const head = el("div", { class: "xpGroupHead" }, [
         el("div", { class: "xpHeadTop" }, [
-          el("div", { class: "xpRole", text: role || employer || "Role" }),
+          el("h3", { class: "xpRole", text: role || employer || "Role" }),
           el("div", { class: "xpDate", text: range }),
         ]),
       ]);
@@ -126,36 +124,32 @@
     }
   }
 
-  // Reveal-on-scroll. Returns an observe(nodes) function so dynamically added
-  // rows can join after the positions fetch resolves. Falls back to revealing
-  // everything immediately when IntersectionObserver is unavailable.
+  // Reveal-on-scroll. Only elements still below the viewport are hidden, so
+  // nothing visible on load flashes and the page works without this script.
+  // Returns an observe(nodes) function so rows added after the positions fetch
+  // can join.
   function createRevealer() {
-    if (!("IntersectionObserver" in window)) {
-      return (nodes) => nodes.forEach((n) => n.classList.add("isVisible"));
-    }
+    if (!("IntersectionObserver" in window)) return () => {};
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const node = entry.target;
-          const index = Number(node.dataset.revealIndex || 0);
-          node.style.transitionDelay =
-            Math.min(index, REVEAL_STAGGER_CAP) * REVEAL_STAGGER_MS + "ms";
-          node.classList.add("isVisible");
-          obs.unobserve(node);
+          entry.target.classList.add("isVisible");
+          obs.unobserve(entry.target);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
     );
 
     return (nodes) => {
-      nodes.forEach((node, i) => {
-        if (node.dataset.revealBound) return;
+      for (const node of nodes) {
+        if (node.dataset.revealBound) continue;
         node.dataset.revealBound = "1";
-        node.dataset.revealIndex = String(i);
+        if (node.getBoundingClientRect().top < window.innerHeight) continue;
+        node.classList.add("willReveal");
         observer.observe(node);
-      });
+      }
     };
   }
 
@@ -174,10 +168,16 @@
       if (!res.ok) throw new Error(`Failed to load positions (${res.status})`);
       const data = await res.json();
       renderPositions(container, Array.isArray(data) ? data : []);
+      container.removeAttribute("aria-busy");
       observe(Array.from(container.querySelectorAll("[data-reveal]")));
     } catch (err) {
+      container.removeAttribute("aria-busy");
       container.replaceChildren(
-        el("p", { class: "muted", text: "Positions unavailable right now." }),
+        el("p", {
+          class: "muted",
+          role: "status",
+          text: "Positions unavailable right now.",
+        }),
       );
       // Keep a console signal for debugging without impacting UI.
       console.warn(err);
