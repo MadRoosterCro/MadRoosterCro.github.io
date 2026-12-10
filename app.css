@@ -579,3 +579,35 @@ main:focus {
   height: 28px;
   color: var(--color-text);
 }
+
+/* ---- Motion ---- */
+/*
+ * Sections below the fold fade up once as they scroll in. app.js adds
+ * .willReveal only to elements that start below the viewport, so the page is
+ * complete without JavaScript and nothing visible on load flashes.
+ */
+.willReveal {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--dur-reveal) ease,
+    transform var(--dur-reveal) var(--ease);
+}
+
+.willReveal.isVisible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .willReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn::before,
+  .skipLink {
+    transition: none;
+  }
+}
