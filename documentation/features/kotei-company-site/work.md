@@ -100,8 +100,11 @@ from its own repository (`MadRoosterCro/car-hr`); it is not touched.
 
 ## Follow-ups
 
-- "What's next" cards hold two bracketed placeholder sentences from the
-  design. Owner supplies the copy before publishing.
+- "What's next" card copy (2026-12-10, owner request to replace the
+  placeholders): "Software for planning, monitoring and running renewable
+  energy assets." and "Payment and financial products for businesses and their
+  customers." Drafted by the agent, not supplied by the owner; owner confirms
+  or rewrites at PR review.
 - Inbound mail for `kotei.hr`: MX is `0 kotei.hr.`, whose A records are GitHub
   Pages. Inferred from DNS, not tested by sending mail. The page's only contact
   is `info@kotei.hr`. DNS is not changed by this feature.
