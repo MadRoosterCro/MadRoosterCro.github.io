@@ -356,3 +356,74 @@ main:focus {
 .siteNavLink:hover {
   color: var(--color-accent-text);
 }
+
+/* ---- Hero ---- */
+.hero {
+  /* Width of the red arm; it scales with the viewport. */
+  --motif-w: clamp(200px, 29.2vw, 420px);
+  /* The arm hangs this far past the hero's right edge. */
+  --motif-overhang: 2.5rem;
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-12) var(--pad-x) var(--space-16);
+}
+
+.heroMotif {
+  position: absolute;
+  top: var(--space-1);
+  right: calc(-1 * var(--motif-overhang));
+  width: var(--motif-w);
+  height: auto;
+  fill: var(--color-accent);
+}
+
+/*
+ * The copy column ends 28 px before the arm's bounding box, so the heading
+ * can never run across it.
+ */
+.heroCopy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: calc(
+    100% - (var(--motif-w) - var(--motif-overhang) - var(--pad-x)) - 1.75rem
+  );
+}
+
+.heroLead {
+  max-width: 620px;
+}
+
+.heroReach {
+  position: relative;
+  margin-top: 11.5rem;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem var(--space-6);
+}
+
+.heroReachList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-list);
+  line-height: var(--leading-list);
+}
+
+@media (max-width: 700px) {
+  .heroMotif {
+    display: none;
+  }
+
+  .heroCopy {
+    max-width: none;
+  }
+}
