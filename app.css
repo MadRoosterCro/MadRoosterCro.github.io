@@ -162,8 +162,6 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
-  /* The hero motif hangs past the content column on narrow screens. */
-  overflow-x: clip;
 }
 
 ::selection {
@@ -191,6 +189,15 @@ a {
   text-decoration: none;
 }
 
+/*
+ * The hero arm hangs past the content column; clipping here (not on body,
+ * where it would propagate to the viewport) keeps the page from scrolling
+ * sideways.
+ */
+main {
+  overflow-x: clip;
+}
+
 /* Skip-link target; a page-sized focus ring adds nothing. */
 main:focus {
   outline: none;
@@ -212,6 +219,8 @@ main:focus {
 .label {
   font-size: var(--text-xs);
   font-weight: 600;
+  /* The design leaves labels at the font's own line height. */
+  line-height: normal;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -345,6 +354,7 @@ main:focus {
   gap: var(--space-1) var(--space-4);
   font-size: var(--text-nav);
   font-weight: 500;
+  line-height: normal;
 }
 
 .siteNavLink {
