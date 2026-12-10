@@ -427,3 +427,73 @@ main:focus {
     max-width: none;
   }
 }
+
+/* ---- Solutions ---- */
+.solutions {
+  background: var(--color-bg-alt);
+}
+
+.solutionsInner {
+  padding-block: var(--space-14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+}
+
+.solutionsIntro {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.solutionsLead {
+  max-width: 340px;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+/* Takes the remaining row beside the intro; wraps below it when narrow. */
+.solutionList {
+  flex: 999 1 560px;
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.solutionRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 1.875rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.solutionNum {
+  flex: 0 0 2.5rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.solutionRow:hover .solutionNum {
+  color: var(--color-accent-text);
+}
+
+.solutionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.solutionTitle {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-row-title);
+  line-height: var(--leading-title);
+}
+
+.solutionText {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+}
