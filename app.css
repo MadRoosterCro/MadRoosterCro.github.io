@@ -497,3 +497,43 @@ main:focus {
   font-size: var(--text-body-lg);
   color: var(--color-text-muted);
 }
+
+/* ---- What's next ---- */
+.next {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.nextInner {
+  padding-block: var(--space-14);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-card-title);
+  line-height: var(--leading-title);
+}
+
+.cardText {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+}
