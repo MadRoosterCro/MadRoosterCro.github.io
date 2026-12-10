@@ -1,1 +1,11 @@
 theme: jekyll-theme-midnight
+
+# Keep workflow docs and tooling files out of the published site.
+exclude:
+  - documentation
+  - CLAUDE.md
+  - AGENTS.md
+  - PROJECT_MANIFEST.md
+  - README.md
+  - package.json
+  - package-lock.json
